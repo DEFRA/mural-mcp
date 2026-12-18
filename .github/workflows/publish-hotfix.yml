@@ -13,7 +13,13 @@ env:
   AWS_ACCOUNT_ID: "094954420758"
 
 jobs:
+  security-scan:
+    name: Security Scanning
+    uses: ./.github/workflows/scan.yml
+    secrets: inherit
+
   build:
+    needs: security-scan
     name: CDP-build-hotfix-workflow
     runs-on: ubuntu-latest
     steps:
@@ -28,7 +34,7 @@ jobs:
           python-version-file: .python-version
 
       - name: Install uv
-        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           python-version-file: .python-version
 
@@ -40,6 +46,6 @@ jobs:
           uv run task test
 
       - name: Publish Hot Fix
-        uses: DEFRA/cdp-build-action/build-hotfix@4ab1468825e6361dc8503863359ca38d7234153d
+        uses: DEFRA/cdp-build-action/build-hotfix@e48f64a5c90fe53773bce0bd5d8195fbd19aae95 # v1.7.0
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
