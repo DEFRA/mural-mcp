@@ -1,0 +1,23 @@
+name: Security Scan
+
+on:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  unpinned-dependencies:
+    name: Check for Unpinned Dependencies
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+
+      - name: Check for unpinned dependencies
+        run: |
+          chmod +x ./scripts/check-unpinned-dependencies.sh
+          ./scripts/check-unpinned-dependencies.sh

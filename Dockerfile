@@ -2,7 +2,9 @@
 ARG PORT=8085
 ARG PORT_DEBUG=8086
 
-FROM defradigital/python-development:2.10.0-python3.14.10 AS development
+FROM defradigital/python-development:2.11.0-python3.14.11 AS base
+
+FROM base AS development
 
 ENV PATH="/home/nonroot/.venv/bin:${PATH}"
 ENV LOG_CONFIG="logging-dev.json"
@@ -26,7 +28,7 @@ EXPOSE ${PORT} ${PORT_DEBUG}
 
 ENTRYPOINT [ "mural-mcp-http"]
 
-FROM defradigital/python-development:2.10.0-python3.14.10 AS production
+FROM base AS production
 
 ENV PATH="/home/nonroot/.venv/bin:${PATH}"
 ENV LOG_CONFIG="logging.json"
